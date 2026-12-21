@@ -1,0 +1,42 @@
+name: SpeedGuard certificates
+on:
+  push:
+    branches: [main]
+    paths: [cert_link.md]
+  schedule:
+    - cron: '23 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+concurrency:
+  group: pi01-certs
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'hongocquy/hudp' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: pi01
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Validate and seal certificate bundle
+        env:
+          SIGNING_DER: ${{ secrets.SIGNING_DER }}
+          AES_KEY: ${{ secrets.AES_KEY }}
+        run: go run .github/publish.go
+      - name: Publish only signed ciphertext
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          file=pi01/certs.json
+          if git diff --quiet -- "$file"; then exit 0; fi
+          test "$(gh api repos/$GITHUB_REPOSITORY/commits/main --jq .sha)" = "$(git rev-parse HEAD)"
+          gh api --method PUT "repos/$GITHUB_REPOSITORY/contents/$file" \
+            -f branch=main -f message="Renew SpeedGuard certificate bundle for pi01" \
+            -f sha="$(git rev-parse HEAD:$file)" -f content="$(base64 -w0 "$file")" \
+            --jq .content.sha | grep -Fx "$(git hash-object "$file")"
