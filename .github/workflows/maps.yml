@@ -1,0 +1,36 @@
+name: SpeedGuard maps
+on:
+  push:
+    branches: [main]
+    paths: [maps_link.md]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: speedguard-maps
+  cancel-in-progress: true
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: main
+          persist-credentials: false
+      - run: python3 -I .github/maps.py
+      - name: Publish map metadata only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          file=maps/maps.json
+          git add "$file"
+          if git diff --cached --quiet; then exit 0; fi
+          test "$(gh api repos/$GITHUB_REPOSITORY/contents/maps_link.md --jq .sha)" = "$(git rev-parse HEAD:maps_link.md)"
+          args=()
+          if git cat-file -e HEAD:$file 2>/dev/null; then args=(-f sha="$(git rev-parse HEAD:$file)"); fi
+          gh api -X PUT "repos/$GITHUB_REPOSITORY/contents/$file" -f branch=main \
+            -f message="Publish verified SpeedGuard map metadata" "${args[@]}" \
+            -f content="$(base64 -w0 "$file")" --jq .content.sha | grep -Fx "$(git hash-object "$file")"
