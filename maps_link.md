@@ -1,1 +1,1 @@
-https://drive.usercontent.google.com/download?id=1AQuEjLyp6FOjqqyCNe68Gl8UMLMZAv4W&export=download&authuser=0
+https://drive.google.com/file/d/1ipIKTJHLChNRI4B1Tefh-kfyagq8VUwH/view?usp=sharing
