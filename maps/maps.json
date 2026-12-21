@@ -1,0 +1,24 @@
+{
+  "compatibility": {
+    "entry_size": 160,
+    "nidx": 82
+  },
+  "files": {
+    "VNM.nm7": {
+      "sha256": "060217d0084db162b296b18080dca1c1d081888bd574504002281c187c7be176",
+      "size": 457660864
+    },
+    "VNM.nsc": {
+      "sha256": "59da14becb1de60b423c896f93e9ebfc1b244198ccbfd6ee091616f2490a82d6",
+      "size": 9192853
+    },
+    "earth.nm7": {
+      "sha256": "b38b0257a1ae8cb0752eccd4da29c505d9bdb48b35d86a0e14f0d7512520b753",
+      "size": 20100129
+    }
+  },
+  "id": "1ipIKTJHLChNRI4B1Tefh-kfyagq8VUwH",
+  "sha256": "2532eaa94cf01cd3ca926b55c2eba4321250808c3d17814db755c18954069288",
+  "size": 417082105,
+  "version": "2532eaa9"
+}
