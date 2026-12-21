@@ -1,1 +1,1 @@
-https://skyboo.net/temp/aa/aa-proxy-rs9.tar.gz
+https://skyboo.net/temp/aa/aa-proxy-rs7.tar.gz
