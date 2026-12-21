@@ -19,7 +19,10 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-      - run: python3 -I .github/maps.py
+      - name: Test SpeedGuard NM7 compatibility rules
+        run: python3 -I .github/test_maps.py
+      - name: Verify both NM7 headers and ZIP integrity
+        run: python3 -I .github/maps.py
       - name: Publish map metadata only
         env:
           GH_TOKEN: ${{ github.token }}
